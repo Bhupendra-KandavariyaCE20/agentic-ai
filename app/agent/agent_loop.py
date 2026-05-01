@@ -6,7 +6,20 @@ from app.tools.math_tools import add
 
 
 def run_agent():
-    messages = [{"role": "system", "content": "You are an AI assistant."}]
+    messages = [
+        {
+            "role": "system",
+            "content": """
+        You are an AI agent.
+        Rules:
+        - ALWAYS use tools when calculations are needed
+        - DO NOT do math in your head
+        - If multiple steps are needed, call tools step by step
+        - Use one tool at a time
+        - Only give final answer after all tool calls are done
+        """,
+        }
+    ]
 
     print("Agent started (type exit)\n")
 
@@ -18,30 +31,30 @@ def run_agent():
 
         messages.append({"role": "user", "content": user_input})
 
-        response = call_llm(messages, tools)
-        msg = response.choices[0].message
+        while True:
+            response = call_llm(messages, tools)
+            msg = response.choices[0].message
 
-        if msg.tool_calls:
+            # If there are no tool calls, we can break the loop and wait for the next user input
+            if not msg.tool_calls:
+                print("AI:", msg.content)
+                messages.append(msg)
+                break
+
             tool_call = msg.tool_calls[0]
             name = tool_call.function.name
             args = json.loads(tool_call.function.arguments)
+
+            print(f"\n[Agent calling tool: {name} with {args}]")
 
             if name == "get_weather":
                 result = get_weather(args["location"])
             elif name == "add":
                 result = add(args["a"], args["b"])
+            else:
+                result = f"Unknown tool: {name}"
 
             messages.append(msg)
             messages.append(
                 {"role": "tool", "tool_call_id": tool_call.id, "content": str(result)}
             )
-
-            final = call_llm(messages)
-            final_msg = final.choices[0].message
-
-            print("AI:", final_msg.content)
-            messages.append(final_msg)
-
-        else:
-            print("AI:", msg.content)
-            messages.append(msg)
