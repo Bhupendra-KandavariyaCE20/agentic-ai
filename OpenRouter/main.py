@@ -28,13 +28,19 @@ while True:
         break
     messages.append({"role": "user", "content": user_input})
 
-    response = client.chat.completions.create(
+    stream = client.chat.completions.create(
         # model="nvidia/nemotron-3-super-120b-a12b:free",
         model="openai/gpt-oss-120b:free",
         messages=messages,
+        stream=True,
     )
-    ai_reply = response.choices[0].message.content
+    ai_reply = ""
+    for chunk in stream:
+        if chunk.choices[0].delta.content:
+            token = chunk.choices[0].delta.content
+            print(token, end="", flush=True)
+            ai_reply += token
 
-    print(f"AI: {ai_reply}\n")
+    print("\n")
 
     messages.append({"role": "assistant", "content": ai_reply})
