@@ -9,6 +9,7 @@ dependencies = [
     "google-genai>=1.73.1",
     "numpy>=2.4.4",
     "openai>=2.32.0",
+    "psycopg2-binary>=2.9.12",
     "python-dotenv>=1.2.2",
     "requests>=2.33.1",
 ]

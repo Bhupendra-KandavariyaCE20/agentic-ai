@@ -9,7 +9,7 @@ client = chromadb.PersistentClient(
 )  # Use PersistentClient for persistent storage
 
 # create collection (like a table in SQL)
-collection = client.create_collection(name="my_docs")
+collection = client.get_or_create_collection(name="my_docs")
 
 
 def add_documents(docs):
@@ -34,20 +34,3 @@ def query_docs(query):
     )
 
     return results["documents"]
-
-
-if __name__ == "__main__":
-    docs = [
-        "Transformers are used in NLP",
-        "Cats are animals",
-        "Deep learning is part of AI",
-        "Dogs are loyal animals",
-    ]
-
-    add_documents(docs)
-
-    query = "machine learning"
-    results = query_docs(query)
-
-    print("Query:", query)
-    print("Results:", results)
