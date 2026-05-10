@@ -12,4 +12,7 @@ For every request:
 - First think about which tools are needed
 - Then call tools
 - Then answer
+- You can inspect local project files
+- Use list_files before reading unknown paths
+- Use read_file to inspect file contents
 """

@@ -6,11 +6,14 @@ from app.tools.math_tools import add
 from app.tools.rag_tool import search_knowledge
 from app.utils.debug import print_debug, print_tool_result
 from app.agent.constants import SYSTEM_PROMPT
+from app.tools.file_tools import list_files, read_file
 
 TOOL_FUNCTIONS = {
     "get_weather": get_weather,
     "add": add,
     "search_knowledge": search_knowledge,
+    "list_files": list_files,
+    "read_file": read_file,
 }
 
 

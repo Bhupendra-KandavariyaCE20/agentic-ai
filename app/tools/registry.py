@@ -37,4 +37,34 @@ tools = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_files",
+            "description": """
+List files and folders in a directory.
+Use when user asks about project structure or available files.
+""",
+            "parameters": {
+                "type": "object",
+                "properties": {"directory": {"type": "string"}},
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": """
+Read the contents of a file.
+Use when user asks to summarize, explain, or inspect files.
+""",
+            "parameters": {
+                "type": "object",
+                "properties": {"path": {"type": "string"}},
+                "required": ["path"],
+            },
+        },
+    },
 ]
