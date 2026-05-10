@@ -5,7 +5,7 @@ from app.tools.weather import get_weather
 from app.tools.math_tools import add
 from app.tools.rag_tool import search_knowledge
 from app.utils.debug import print_debug, print_tool_result
-from app.constants import SYSTEM_PROMPT
+from app.agent.constants import SYSTEM_PROMPT
 
 TOOL_FUNCTIONS = {
     "get_weather": get_weather,
