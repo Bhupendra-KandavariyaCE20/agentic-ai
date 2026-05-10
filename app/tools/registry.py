@@ -27,7 +27,9 @@ tools = [
         "type": "function",
         "function": {
             "name": "search_knowledge",
-            "description": "Search the knowledge base for relevant information.",
+            "description": """Search the private knowledge base for factual information.
+            Use this tool whenever answering questions about stored documents, user-specific information,
+            concepts, notes, or internal knowledge. Always prefer this tool over answering from memory.""",
             "parameters": {
                 "type": "object",
                 "properties": {"query": {"type": "string"}},
