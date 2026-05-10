@@ -12,13 +12,13 @@ def run_agent():
             "role": "system",
             "content": """
         You are an AI agent.
-        Rules:
-        - ALWAYS use tools when calculations are needed
-        - ALWAYS use tools when you need to search for information
-        - DO NOT do math in your head
-        - If multiple steps are needed, call tools step by step
-        - Use one tool at a time
-        - Only give final answer after all tool calls are done
+        IMPORTANT RULES:
+        - ALWAYS use search_knowledge for ANY factual/conceptual question
+        - NEVER answer factual questions from memory
+        - ALWAYS retrieve knowledge before answering
+        - Use add tool for calculations
+        - You may chain multiple tools
+        - Only provide final answer after all tool calls
         """,
         }
     ]
