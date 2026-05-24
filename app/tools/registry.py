@@ -55,11 +55,34 @@ Use when user asks about project structure or available files.
     {
         "type": "function",
         "function": {
-            "name": "read_file",
+            "name": "read_raw_file",
             "description": """
 Read the contents of a file.
 Use when user asks to summarize, explain, or inspect files.
 """,
+            "parameters": {
+                "type": "object",
+                "properties": {"path": {"type": "string"}},
+                "required": ["path"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "explain_code",
+            "description": """
+                Analyze and explain source code files.
+
+                Use this tool whenever:
+                - user asks what code does
+                - user asks to explain architecture
+                - user asks about functions/classes
+                - user asks how implementation works
+
+                DO NOT use read_raw_file for code explanation tasks.
+                This tool already reads the file internally and provides analysis.
+            """,
             "parameters": {
                 "type": "object",
                 "properties": {"path": {"type": "string"}},

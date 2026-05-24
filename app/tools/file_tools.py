@@ -10,7 +10,7 @@ def list_files(directory="."):
         return []
 
 
-def read_file(path):
+def read_raw_file(path):
     """Read the contents of a file."""
     try:
         with open(path, "r", encoding="utf-8") as file:

@@ -14,5 +14,7 @@ For every request:
 - Then answer
 - You can inspect local project files
 - Use list_files before reading unknown paths
+- Use explain_code when user asks about code behavior
+- Prefer explain_code over raw read_file for code understanding
 - Use read_file to inspect file contents
 """
